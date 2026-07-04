@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>United Properties Inc. | 紹介制の不動産アドバイザリー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C1A17;
+    --ink-soft:#242119;
+    --panel:#26231F;
+    --seal:#7A3427;
+    --seal-soft:#9A5240;
+    --paper:#E9E3D6;
+    --stone:#948C7C;
+    --stone-dark:#5E5748;
+    --line:rgba(233,227,214,0.13);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Noto Sans JP',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.mincho{font-family:'Shippori Mincho',serif;}
+  .en{font-family:'Cormorant Garamond',serif;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  .wrap{max-width:1200px;margin:0 auto;padding:0 6vw;}
+  .section-label{
+    display:flex;align-items:center;gap:14px;
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:13px;letter-spacing:0.28em;
+    color:var(--stone);
+    text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  .section-label::before{content:"";width:22px;height:1px;background:var(--seal-soft);}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:28px 6vw;
+    transition:background .5s ease, padding .4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(28,26,23,0.94);backdrop-filter:blur(10px);
+    padding:17px 6vw;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:baseline;gap:9px;font-family:'Shippori Mincho',serif;font-size:18px;letter-spacing:0.04em;}
+  .brand .en{font-size:10.5px;color:var(--stone);letter-spacing:0.22em;}
+  nav{display:flex;gap:38px;font-size:13px;letter-spacing:0.06em;}
+  nav a{position:relative;padding-bottom:4px;color:var(--paper);opacity:0.78;transition:opacity .3s;}
+  nav a:hover{opacity:1;}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--seal-soft);transition:width .35s ease;}
+  nav a:hover::after{width:100%;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;display:grid;grid-template-columns:1.15fr 360px;
+    align-items:center;position:relative;padding:150px 6vw 90px;gap:60px;
+    background:#1C1A17;
+    overflow:hidden;
+  }
+  .hero-photo{
+    position:absolute;inset:0;z-index:0;
+  }
+  .hero-photo img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(35%) brightness(0.55) contrast(1.05);
+    opacity:0.9;
+  }
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(28,26,23,0.55) 0%,rgba(28,26,23,0.75) 45%,rgba(28,26,23,0.96) 100%),
+               linear-gradient(90deg,rgba(28,26,23,0.55) 0%, rgba(28,26,23,0.15) 55%);
+  }
+  .hero-lines{
+    position:absolute;inset:0;pointer-events:none;z-index:1;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px);
+    background-size:100% 128px;opacity:0.35;
+    mask-image:linear-gradient(180deg, transparent, black 22%, black 78%, transparent);
+  }
+  .hero-main{position:relative;z-index:2;}
+  .eyebrow{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;
+    font-size:15px;letter-spacing:0.22em;color:var(--stone);
+    margin-bottom:30px;
+    opacity:0;animation:fadeUp 1s ease forwards;animation-delay:.2s;
+  }
+  .eyebrow::before{
+    content:"";display:inline-block;width:22px;height:1px;
+    background:var(--seal-soft);margin-right:14px;vertical-align:middle;
+  }
+  .hero h1{
+    font-size:clamp(36px,5.1vw,66px);font-weight:600;line-height:1.42;letter-spacing:0.01em;
+    opacity:0;animation:fadeUp 1s ease forwards;animation-delay:.4s;
+  }
+  .hero h1 em{font-style:normal;color:var(--seal-soft);}
+  .hero p.lead{
+    margin-top:32px;max-width:460px;font-size:15.5px;line-height:1.95;color:var(--stone);
+    opacity:0;animation:fadeUp 1s ease forwards;animation-delay:.6s;
+  }
+  .hero-cta{margin-top:44px;display:flex;gap:22px;align-items:center;
+    opacity:0;animation:fadeUp 1s ease forwards;animation-delay:.8s;}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;
+    border:1px solid var(--seal-soft);font-size:13px;letter-spacing:0.12em;
+    transition:background .35s ease,color .35s ease,border-color .35s ease;}
+  .btn.primary{background:var(--seal);color:var(--paper);border-color:var(--seal);}
+  .btn.primary:hover{background:var(--seal-soft);}
+  .btn.ghost{color:var(--paper);}
+  .btn.ghost:hover{background:rgba(122,52,39,0.15);}
+  .btn-text{font-size:13px;letter-spacing:0.08em;color:var(--stone);
+    border-bottom:1px solid var(--stone-dark);padding-bottom:4px;
+    transition:color .3s,border-color .3s;}
+  .btn-text:hover{color:var(--seal-soft);border-color:var(--seal-soft);}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ---- Signature: 紹介状 (letter of introduction) with wax seal ---- */
+  .letter{
+    position:relative;z-index:2;justify-self:end;width:320px;
+    background:var(--panel);border:1px solid var(--line);
+    padding:46px 34px 40px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    opacity:0;animation:fadeUp 1.1s ease forwards;animation-delay:1s;
+  }
+  .letter::before{
+    content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none;
+  }
+  .letter .kanji-title{
+    font-family:'Shippori Mincho',serif;font-size:14px;letter-spacing:0.5em;
+    color:var(--stone);writing-mode:vertical-rl;text-orientation:upright;
+    height:150px;margin:0 auto 26px;
+  }
+  .letter .letter-line{
+    font-family:'Shippori Mincho',serif;font-size:16px;line-height:2.1;color:var(--paper);
+    text-align:center;margin-bottom:30px;
+  }
+  .letter .rule{height:1px;background:var(--line);margin:0 0 26px;}
+  .seal-row{display:flex;justify-content:flex-end;align-items:center;gap:14px;}
+  .seal-cap{font-size:10.5px;color:var(--stone);letter-spacing:0.15em;}
+  .wax-seal{width:58px;height:58px;position:relative;flex:0 0 auto;}
+  .wax-seal svg{width:100%;height:100%;}
+
+  .scroll-cue{position:absolute;left:6vw;bottom:36px;z-index:2;display:flex;flex-direction:column;
+    align-items:center;gap:10px;font-size:11px;letter-spacing:0.2em;color:var(--stone);}
+  .scroll-cue .stem{width:1px;height:44px;background:linear-gradient(var(--seal-soft),transparent);
+    animation:stem 2.2s ease-in-out infinite;}
+  @keyframes stem{0%,100%{transform:scaleY(1);}50%{transform:scaleY(0.6);}}
+
+  /* ---------- Philosophy ---------- */
+  .philosophy{padding:150px 6vw;border-top:1px solid var(--line);}
+  .philosophy-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:80px;}
+  .philosophy h2{font-size:clamp(26px,3.1vw,38px);line-height:1.7;font-weight:600;}
+  .philosophy-copy{font-size:15px;line-height:2.05;color:var(--stone);max-width:520px;}
+  .philosophy-copy p{margin-bottom:22px;}
+  .pledge-list{margin-top:48px;display:flex;flex-direction:column;gap:22px;}
+  .pledge{
+    position:relative;padding:18px 0 0 26px;
+    font-size:14px;line-height:1.9;color:var(--stone);
+    border-top:1px solid var(--line);
+  }
+  .pledge::before{
+    content:"";position:absolute;left:0;top:26px;width:8px;height:8px;
+    border:1px solid var(--seal-soft);transform:rotate(45deg);
+  }
+
+  /* ---------- Properties (editorial list, no icon cards) ---------- */
+  .properties{padding:130px 6vw 160px;border-top:1px solid var(--line);}
+  .prop-head{margin-bottom:20px;}
+  .prop-head h2{font-size:clamp(26px,3vw,36px);font-weight:600;max-width:600px;line-height:1.6;}
+  .prop-note{margin-top:22px;max-width:560px;font-size:14.5px;line-height:1.95;color:var(--stone);}
+  .prop-list{margin-top:64px;border-top:1px solid var(--line);}
+  .prop-row{
+    display:grid;grid-template-columns:150px 120px 1fr 120px;gap:32px;
+    align-items:center;padding:36px 0;border-bottom:1px solid var(--line);
+  }
+  .prop-thumb{width:150px;height:104px;overflow:hidden;position:relative;flex:0 0 auto;}
+  .prop-thumb img{width:100%;height:100%;object-fit:cover;
+    filter:grayscale(25%) contrast(1.05) brightness(0.92);
+    transition:transform .6s ease;}
+  .prop-thumb::after{content:"";position:absolute;inset:0;background:rgba(122,52,39,0.14);mix-blend-mode:multiply;}
+  .prop-row:hover .prop-thumb img{transform:scale(1.06);}
+  .prop-row .tag{font-size:11px;letter-spacing:0.14em;color:var(--seal-soft);padding-top:4px;}
+  .prop-row .area{font-size:12.5px;color:var(--stone);letter-spacing:0.05em;padding-top:4px;margin-top:8px;}
+  .prop-row h3{font-family:'Shippori Mincho',serif;font-size:23px;font-weight:600;line-height:1.5;}
+  .prop-row p{font-size:13.5px;line-height:1.95;color:var(--stone);margin-top:10px;}
+  .prop-row .cta{justify-self:end;align-self:center;}
+  .prop-row .cta a{font-size:12.5px;letter-spacing:0.08em;color:var(--stone);
+    border-bottom:1px solid var(--stone-dark);padding-bottom:4px;transition:color .3s,border-color .3s;}
+  .prop-row .cta a:hover{color:var(--seal-soft);border-color:var(--seal-soft);}
+  .prop-foot{margin-top:44px;display:flex;justify-content:flex-end;}
+
+  /* ---------- Services ---------- */
+  .services{padding:150px 6vw;border-top:1px solid var(--line);background:var(--ink-soft);}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:60px;}
+  .service{background:var(--ink-soft);padding:46px 34px;}
+  .stamp{
+    width:44px;height:44px;border:1px solid var(--seal-soft);border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Shippori Mincho',serif;font-size:19px;color:var(--seal-soft);
+    margin-bottom:28px;
+  }
+  .service h3{font-size:18.5px;font-weight:600;margin-bottom:15px;}
+  .service p{font-size:13.5px;line-height:1.95;color:var(--stone);}
+
+  /* ---------- Testimonial ---------- */
+  .testimonial{padding:150px 6vw;border-top:1px solid var(--line);text-align:center;}
+  .testimonial blockquote{
+    font-family:'Shippori Mincho',serif;font-size:clamp(20px,2.4vw,28px);
+    line-height:2;font-weight:500;max-width:800px;margin:0 auto;color:var(--paper);
+  }
+  .testimonial cite{display:block;margin-top:34px;font-style:normal;font-size:12.5px;letter-spacing:0.1em;color:var(--stone);}
+
+  /* ---------- Contact ---------- */
+  .contact{padding:140px 6vw 160px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+  .contact h2{font-size:clamp(26px,3.1vw,38px);font-weight:600;line-height:1.6;margin-bottom:24px;}
+  .contact p{color:var(--stone);font-size:14.5px;line-height:1.95;max-width:420px;margin-bottom:38px;}
+  .contact-info{display:flex;flex-direction:column;gap:20px;font-size:14px;}
+  .contact-info .row{display:flex;gap:18px;border-bottom:1px solid var(--line);padding-bottom:16px;}
+  .contact-info .label{width:100px;color:var(--stone);letter-spacing:0.06em;font-size:11.5px;}
+
+  form{display:flex;flex-direction:column;gap:22px;}
+  .field{display:flex;flex-direction:column;gap:10px;}
+  .field label{font-size:11.5px;letter-spacing:0.08em;color:var(--stone);}
+  .field input,.field textarea,.field select{
+    background:transparent;border:none;border-bottom:1px solid var(--line);
+    color:var(--paper);font-family:'Noto Sans JP',sans-serif;font-size:14.5px;
+    padding:10px 2px;outline:none;transition:border-color .3s;
+  }
+  .field select option{background:var(--ink);}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--seal-soft);}
+  .field textarea{resize:vertical;min-height:78px;}
+  form .btn{align-self:flex-start;margin-top:8px;cursor:pointer;font-family:inherit;}
+  .form-note{font-size:11.5px;color:var(--stone-dark);margin-top:-8px;}
+
+  footer{padding:56px 6vw;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .foot-links{display:flex;gap:32px;font-size:13px;color:var(--stone);}
+  .foot-links a:hover{color:var(--seal-soft);}
+  .copyright{font-size:11.5px;color:var(--stone-dark);}
+
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+    outline:1px solid var(--seal-soft);outline-offset:3px;
+  }
+
+  @media (max-width:960px){
+    nav{display:none;}
+    .hero{grid-template-columns:1fr;padding-top:120px;}
+    .letter{justify-self:start;width:100%;max-width:320px;}
+    .philosophy-grid{grid-template-columns:1fr;gap:40px;}
+    .prop-row{grid-template-columns:1fr;gap:12px;}
+    .prop-thumb{width:100%;height:180px;}
+    .prop-row .cta{justify-self:start;}
+    .service-grid{grid-template-columns:1fr;}
+    .contact{grid-template-columns:1fr;gap:56px;}
+    footer{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="brand"><span>United Properties</span><span class="en">INC.</span></div>
+  <nav>
+    <a href="#philosophy">理念</a>
+    <a href="#properties">物件</a>
+    <a href="#services">サービス</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-photo"><img src="https://images.unsplash.com/photo-1576829139489-09a55ddbb420?auto=format&fit=crop&w=2000&q=80" alt=""></div>
+  <div class="hero-lines"></div>
+  <div class="hero-main">
+    <div class="eyebrow">Private Real Estate Advisory</div>
+    <h1>住まいを、<br>人生の<em>景色</em>にする。</h1>
+    <p class="lead">United Properties Inc.は、広告を用いず、紹介によってのみ邸宅をご案内する不動産アドバイザリーです。売り手の事情と、買い手の暮らしを丁寧に読み解き、双方にふさわしい橋渡しをいたします。</p>
+    <div class="hero-cta">
+      <a href="#properties" class="btn primary">取り扱い分野を見る</a>
+      <a href="#contact" class="btn-text">ご紹介を依頼する →</a>
+    </div>
+  </div>
+
+  <div class="letter">
+    <div class="letter-line">一邸ごとに、<br>心を込めて。</div>
+    <div class="rule"></div>
+    <div class="seal-row">
+      <span class="seal-cap">United Properties Inc.</span>
+      <div class="wax-seal">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="waxShade" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#A6543F"/>
+              <stop offset="60%" stop-color="#7A3427"/>
+              <stop offset="100%" stop-color="#5E2419"/>
+            </radialGradient>
+          </defs>
+          <path d="M50 4 C64 4 70 12 76 16 C88 22 96 34 96 50 C96 66 88 78 76 84 C70 90 64 96 50 96 C36 96 30 90 24 84 C12 78 4 66 4 50 C4 34 12 22 24 16 C30 12 36 4 50 4 Z" fill="url(#waxShade)"/>
+          <circle cx="50" cy="50" r="34" fill="none" stroke="#C9A08D" stroke-opacity="0.35" stroke-width="1"/>
+          <text x="50" y="60" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="34" fill="#E9E3D6" font-style="italic">UP</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>SCROLL</span><span class="stem"></span></div>
+</section>
+
+<section class="philosophy" id="philosophy">
+  <div class="wrap">
+    <div class="section-label">Philosophy</div>
+    <div class="philosophy-grid">
+      <h2>数を追わず、<br>一邸ごとの物語を<br>大切にします。</h2>
+      <div class="philosophy-copy">
+        <p>私たちは大量の物件を右から左へ流すことをしません。お預かりする邸宅は、担当者自身が歩いて確かめられる数に限っています。建築的な価値、周辺環境との関係、その場所が積み重ねてきた時間まで、丁寧に見極めます。</p>
+        <p>売り手にとっては安心して託せる相手を、買い手にとっては人生の器にふさわしい住まいを。公にはならない情報も含めて、双方の時間軸に寄り添いながらご紹介します。</p>
+        <div class="pledge-list">
+          <div class="pledge">ご相談の時点で秘密保持契約(NDA)を締結し、情報の取り扱いを徹底します。</div>
+          <div class="pledge">初回のお伺いから契約まで、担当者一名が一貫して対応します。</div>
+          <div class="pledge">建築士・税理士・弁護士など、必要な専門家と連携してご案内します。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="properties" id="properties">
+  <div class="wrap">
+    <div class="prop-head">
+      <div class="section-label">Off-Market Only</div>
+      <h2>物件情報は、すべて非公開で<br>ご案内しております。</h2>
+      <p class="prop-note">売り手のプライバシーを守るため、住所・価格・写真を含む具体的な情報は公開しておりません。以下は、現在お受けしているご相談の分野です。詳細はお問い合わせいただいた方にのみ、個別にご案内します。</p>
+    </div>
+
+    <div class="prop-list">
+      <div class="prop-row">
+        <div class="prop-thumb"><img src="https://images.unsplash.com/photo-1576829021150-ebc8b46b9fb9?auto=format&fit=crop&w=600&q=80" alt=""></div>
+        <div>
+          <div class="tag">非公開</div>
+          <div class="area">ニセコ · 富良野 ほか</div>
+        </div>
+        <div>
+          <h3>別荘・リゾート邸宅</h3>
+          <p>海や山を望む土地で、セカンドハウスとして長く愛される邸宅をご案内します。</p>
+        </div>
+        <div class="cta"><a href="#contact">お問い合わせ →</a></div>
+      </div>
+      <div class="prop-row">
+        <div class="prop-thumb"><img src="https://images.unsplash.com/photo-1706808849802-8f876ade0d1f?auto=format&fit=crop&w=600&q=80" alt=""></div>
+        <div>
+          <div class="tag">非公開</div>
+          <div class="area">札幌 · その他都市部</div>
+        </div>
+        <div>
+          <h3>都心の邸宅</h3>
+          <p>高台や緑豊かな住宅街に佇む、建築家設計の邸宅を中心にお取り扱いしています。</p>
+        </div>
+        <div class="cta"><a href="#contact">お問い合わせ →</a></div>
+      </div>
+      <div class="prop-row">
+        <div class="prop-thumb"><img src="https://images.unsplash.com/photo-1754394470201-803edb7958c9?auto=format&fit=crop&w=600&q=80" alt=""></div>
+        <div>
+          <div class="tag">非公開</div>
+          <div class="area">岩内 · 余市 ほか</div>
+        </div>
+        <div>
+          <h3>空き家・町家</h3>
+          <p>地域に残る空き家や町家を、次の使い手へと丁寧につなぐお手伝いをいたします。</p>
+        </div>
+        <div class="cta"><a href="#contact">お問い合わせ →</a></div>
+      </div>
+    </div>
+
+    <div class="prop-foot">
+      <a href="#contact" class="btn ghost">非公開物件を問い合わせる</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-label">What We Do</div>
+    <h2 style="font-size:clamp(26px,3vw,36px);font-weight:600;max-width:600px;line-height:1.6;">
+      売却も購入も、<br>お一人お一人に合わせて設計します。
+    </h2>
+    <div class="service-grid">
+      <div class="service">
+        <div class="stamp">売</div>
+        <h3>非公開売却のご相談</h3>
+        <p>広告に出さず、ふさわしい方だけに直接ご紹介する「非公開売却」を承ります。周囲に知られることなく、適正な価値での成約を目指します。</p>
+      </div>
+      <div class="service">
+        <div class="stamp">買</div>
+        <h3>邸宅の買い付け代理</h3>
+        <p>ご希望の暮らしを丁寧にヒアリングし、市場に出る前の情報を含めて邸宅を探索。交渉から契約まで専任担当が一貫して代理します。</p>
+      </div>
+      <div class="service">
+        <div class="stamp">資</div>
+        <h3>資産としての住まいの設計</h3>
+        <p>建築士・税理士・インテリアデザイナーと連携し、住まいを資産として長期的に育てるための計画をご提案します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="wrap">
+    <div class="section-label" style="justify-content:center;">Founder's Message</div>
+    <blockquote>
+      「住まいを扱う仕事は、数字ではなく信頼の上に成り立つと考えています。<br>お客様の想いを真摯に形にすることを、何よりも大切にしています。」
+    </blockquote>
+    <cite>— United Properties Inc. 代表取締役</cite>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <div class="section-label">Contact</div>
+    <h2>まずは、お話を<br>お聞かせください。</h2>
+    <p>売却・購入・資産としての住まいのご相談、いずれも初回のご相談は無料です。担当者より2営業日以内にご連絡いたします。</p>
+    <div class="contact-info">
+      <div class="row"><span class="label">WhatsApp</span><a href="https://wa.me/7041158181" style="border-bottom:1px solid var(--stone-dark);padding-bottom:2px;">+70 4115 8181</a>(年中無休 10:00–18:00)</div>
+      <div class="row"><span class="label">所在地</span><span>北海道岩内郡岩内町万代10-10</span></div>
+      <div class="row"><span class="label">対応地域</span><span>北海道全域・他</span></div>
+    </div>
+  </div>
+  <form onsubmit="event.preventDefault(); this.querySelector('.btn').textContent='送信しました';">
+    <div class="field">
+      <label for="name">お名前</label>
+      <input id="name" type="text" placeholder="山田 花子" required>
+    </div>
+    <div class="field">
+      <label for="mail">メールアドレス</label>
+      <input id="mail" type="email" placeholder="you@example.com" required>
+    </div>
+    <div class="field">
+      <label for="kind">ご相談の種類</label>
+      <select id="kind">
+        <option>売却について</option>
+        <option>購入について</option>
+        <option>資産設計について</option>
+        <option>その他</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="msg">ご相談内容</label>
+      <textarea id="msg" placeholder="ご希望のエリアや条件など、簡単にお知らせください"></textarea>
+    </div>
+    <div class="form-note">ご入力いただいた情報は、ご相談対応の目的以外には使用いたしません。</div>
+    <button type="submit" class="btn primary">送信する</button>
+  </form>
+</section>
+
+<footer>
+  <div class="brand"><span>United Properties</span><span class="en">INC.</span></div>
+  <div class="foot-links">
+    <a href="#philosophy">理念</a>
+    <a href="#properties">物件</a>
+    <a href="#services">サービス</a>
+    <a href="#contact">お問い合わせ</a>
+  </div>
+  <div class="copyright">© 2026 United Properties Inc.</div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+</script>
+
+</body>
+</html>
